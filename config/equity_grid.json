@@ -1,0 +1,30 @@
+{
+  "schema_id": "teleion.oss.equity_research_grid.v1",
+  "weights": {
+    "momentum": 0.25,
+    "insider_imbalance": 0.2,
+    "bottleneck_moat": 0.2,
+    "valuation_discipline": 0.2,
+    "risk_stability": 0.15
+  },
+  "backtest": {
+    "slippage_bps": 12,
+    "annual_trading_days": 252,
+    "risk_free_annual": 0.04,
+    "max_position_weight": 0.25
+  },
+  "verification": {
+    "required_fields": [
+      "ticker",
+      "claim",
+      "source_url",
+      "filing_date"
+    ],
+    "allowed_url_prefixes": [
+      "https://www.sec.gov/",
+      "https://sec.gov/",
+      "https://ir.",
+      "https://"
+    ]
+  }
+}

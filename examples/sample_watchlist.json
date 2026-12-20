@@ -1,0 +1,87 @@
+{
+  "watchlist": [
+    {
+      "ticker": "ACME",
+      "sector": "Power Grid Equipment",
+      "return_6m": 0.34,
+      "volatility_ann": 0.28,
+      "insider_buys_usd": 1250000,
+      "insider_sells_usd": 180000,
+      "bottleneck_score": 0.88,
+      "ev_ebitda": 11.4,
+      "peer_median_ev_ebitda": 16.2,
+      "daily_returns": [
+        0.008,
+        -0.004,
+        0.012,
+        0.005,
+        -0.003,
+        0.011,
+        0.009,
+        -0.006,
+        0.014,
+        0.004
+      ]
+    },
+    {
+      "ticker": "VRTX_DEMO",
+      "sector": "Optical Interconnects",
+      "return_6m": 0.52,
+      "volatility_ann": 0.44,
+      "insider_buys_usd": 640000,
+      "insider_sells_usd": 420000,
+      "bottleneck_score": 0.92,
+      "ev_ebitda": 19.5,
+      "peer_median_ev_ebitda": 21.0,
+      "daily_returns": [
+        0.015,
+        -0.018,
+        0.022,
+        -0.009,
+        0.019,
+        0.007,
+        -0.011,
+        0.024,
+        -0.005,
+        0.012
+      ]
+    },
+    {
+      "ticker": "HYPE_DEMO",
+      "sector": "Speculative Cloud",
+      "return_6m": -0.14,
+      "volatility_ann": 0.72,
+      "insider_buys_usd": 0,
+      "insider_sells_usd": 4800000,
+      "bottleneck_score": 0.22,
+      "ev_ebitda": 42.0,
+      "peer_median_ev_ebitda": 18.0,
+      "daily_returns": [
+        -0.025,
+        0.012,
+        -0.031,
+        -0.014,
+        0.018,
+        -0.022,
+        0.009,
+        -0.019,
+        -0.011,
+        0.004
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "ticker": "ACME",
+      "claim": "Transformer backlog expanded 38% YoY per Q3 Form 10-Q",
+      "source_url": "https://www.sec.gov/edgar/example-10q",
+      "filing_date": "2026-11-12"
+    },
+    {
+      "ticker": "HYPE_DEMO",
+      "claim": "Unverified rumor of hyperscaler deal",
+      "source_url": "",
+      "filing_date": ""
+    }
+  ]
+}
