@@ -1,0 +1,22 @@
+# equity-research-signal-kit (MIT Pure-Stdlib Multi-Factor Research & Filing Verifier)
+
+> Deterministic, zero-dependency Python toolkit for `0-100` 5-factor equity watchlist scoring (`momentum`, `insider_imbalance`, `bottleneck_moat`, `valuation_discipline`, `risk_stability`), slippage-adjusted walk-forward backtesting, and fail-closed primary-filing citation verification. Educational and analytical tooling only; not financial advice.
+
+## Key Artifacts
+- [README.md](README.md): Features, disclaimer, quickstart commands, and `0-100` analog signal overview.
+- [SKILL.md](SKILL.md): Agent skill workflow, CLI usage, and `0-100` `composite_score` + citation-gate interpretation.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Quantitative finance, walk-forward backtesting, and SEC EDGAR provenance citations plus clean-room MIT notice.
+- [LICENSE](LICENSE): MIT License.
+
+## Quickstart
+- Run watchlist scorer, walk-forward backtester, and claim audit: `python3 -m equity_kit.cli --input examples/sample_watchlist.json --grid config/equity_grid.json`
+- Run offline unit tests: `python3 -m unittest discover -s tests -v`
+
+## Continuous 0-100 Analog Signal Model
+- Emits a continuous `0.00 - 100.00` `composite_score` plus all five `[0.0, 1.0]` normalized factor components to surface cross-factor contention transparently, paired with fail-closed primary-filing citation checks (`verify_research_claims`).
+
+## Ecosystem & Hosted Org Brain
+- [Open-Core Analog Org Brain Generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Self-hosted `0-100` analog epistemic memory engine and MCP server.
+- [Live Browser Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Interactive zero-upload browser tools and calibration labs.
+- [Policy Contradiction Shield](https://teleionlabs.com/grader): Free zero-login contradiction and epistemic contention grader.
+- [Managed Multi-Workspace Analog 0-100 Org Brain](https://teleionlabs.com/pricing): Hosted multi-agent memory vaults and team plans.
