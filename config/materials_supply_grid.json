@@ -1,0 +1,162 @@
+{
+  "schema_id": "teleion.oss.materials_and_fab_bottleneck_grid.v1",
+  "grid_id": "materials_substrate_and_multi_tier_bom_grid_v1",
+  "generation": 1,
+  "ledger_state": "verified",
+  "active_regime": "high_density_rack_and_packaging_ramp",
+  "lifecycle_order": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "parameter_bounds": {
+    "power_flux_scale": {
+      "type": "float_range",
+      "low": 0.25,
+      "high": 8.0,
+      "auto_expand_multiplier": 2.0
+    },
+    "demand_surge_ratio": {
+      "type": "float_range",
+      "low": 0.5,
+      "high": 6.0,
+      "auto_expand_multiplier": 1.5
+    },
+    "usable_confidence_floor_pct": {
+      "type": "float_range",
+      "low": 50.0,
+      "high": 95.0,
+      "auto_expand_multiplier": 1.05
+    }
+  },
+  "scaling": {
+    "score_max": 100.0,
+    "round_digits": 2,
+    "hhi_max": 10000.0,
+    "ref_conductivity_w_mk": 400.0,
+    "max_cte_delta_ppm_k": 14.0,
+    "ref_lead_months": 24.0,
+    "utilization_knee": 0.8,
+    "utilization_span": 0.2
+  },
+  "weights": {
+    "substrate_fom": {
+      "conductivity": 0.45,
+      "cte_compatibility": 0.35,
+      "specific_stiffness": 0.2
+    },
+    "bom_bottleneck": {
+      "utilization_stress": 0.38,
+      "hhi_concentration": 0.32,
+      "lead_time_ratio": 0.3
+    }
+  },
+  "regimes": {
+    "high_density_rack_and_packaging_ramp": {
+      "stage": "promoted",
+      "power_flux_scale": 2.4,
+      "demand_surge_ratio": 1.65,
+      "target_die_cte_ppm_k": 4.2,
+      "usable_confidence_floor_pct": 70.0
+    },
+    "baseline_steady_fab": {
+      "stage": "promoted",
+      "power_flux_scale": 1.0,
+      "demand_surge_ratio": 1.0,
+      "target_die_cte_ppm_k": 4.2,
+      "usable_confidence_floor_pct": 70.0
+    }
+  },
+  "materials_catalog": [
+    {
+      "material_id": "alsic_mmc_63pct",
+      "display_name": "AlSiC Metal-Matrix Composite (63% SiC Volume)",
+      "thermal_conductivity_w_mk": 195.0,
+      "cte_ppm_k": 6.8,
+      "specific_stiffness_norm": 0.88,
+      "evidence_confidence_pct": 88.0
+    },
+    {
+      "material_id": "sic_single_crystal_4h",
+      "display_name": "4H-SiC Single-Crystal Semiconductor Substrate",
+      "thermal_conductivity_w_mk": 370.0,
+      "cte_ppm_k": 4.3,
+      "specific_stiffness_norm": 0.96,
+      "evidence_confidence_pct": 92.0
+    },
+    {
+      "material_id": "ofhc_copper_baseplate",
+      "display_name": "OFHC Copper Baseplate",
+      "thermal_conductivity_w_mk": 390.0,
+      "cte_ppm_k": 17.0,
+      "specific_stiffness_norm": 0.42,
+      "evidence_confidence_pct": 94.0
+    },
+    {
+      "material_id": "aln_ceramic_carrier",
+      "display_name": "Aluminum Nitride (AlN) Ceramic Carrier",
+      "thermal_conductivity_w_mk": 220.0,
+      "cte_ppm_k": 4.6,
+      "specific_stiffness_norm": 0.84,
+      "evidence_confidence_pct": 86.0
+    }
+  ],
+  "bom_echelons": [
+    {
+      "echelon_id": "high_purity_feedstock_minerals",
+      "display_name": "High-Purity SiC Powder, Gallium, Antimony & Rare-Earth Feedstocks",
+      "baseline_utilization": 0.85,
+      "country_shares": [
+        0.62,
+        0.18,
+        0.12,
+        0.08
+      ],
+      "lead_time_months": 20.0,
+      "evidence_confidence_pct": 81.0
+    },
+    {
+      "echelon_id": "thermal_baseplates_and_substrates",
+      "display_name": "Infiltrated AlSiC Baseplates, Ceramic Substrates & Interposers",
+      "baseline_utilization": 0.89,
+      "country_shares": [
+        0.44,
+        0.28,
+        0.18,
+        0.1
+      ],
+      "lead_time_months": 16.0,
+      "evidence_confidence_pct": 85.0
+    },
+    {
+      "echelon_id": "cowos_and_power_module_assembly",
+      "display_name": "Advanced 2.5D/3D Die Packaging & 800V Power Module Assembly",
+      "baseline_utilization": 0.93,
+      "country_shares": [
+        0.58,
+        0.22,
+        0.12,
+        0.08
+      ],
+      "lead_time_months": 18.0,
+      "evidence_confidence_pct": 90.0
+    },
+    {
+      "echelon_id": "hvdc_transformers_and_cooling_loops",
+      "display_name": "Grid Transformers, 800V HVDC Rectifiers & Direct Liquid Cooling",
+      "baseline_utilization": 0.91,
+      "country_shares": [
+        0.36,
+        0.29,
+        0.21,
+        0.14
+      ],
+      "lead_time_months": 22.0,
+      "evidence_confidence_pct": 87.0
+    }
+  ]
+}

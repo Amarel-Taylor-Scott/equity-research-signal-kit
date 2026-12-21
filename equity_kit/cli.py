@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 
 from equity_kit.rebound_engine import (
+    MaterialsSupplyGrid,
+    evaluate_bom_echelon_bottlenecks,
     PhysicalAiReboundGrid,
     evaluate_entity_bottleneck_exposure,
     propagate_supply_chain_rebound,
@@ -20,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", default="examples/sample_watchlist.json")
     parser.add_argument("--grid", default="config/equity_grid.json")
     parser.add_argument("--rebound-grid", default="config/physical_ai_rebound_grid.json")
+    parser.add_argument("--materials-grid", default=str(Path(__file__).resolve().parent.parent / "config" / "materials_supply_grid.json"))
     parser.add_argument("--regime", default=None)
     parser.add_argument("--efficiency-gain-x", type=float, default=None)
     parser.add_argument("--task-volume-elasticity", type=float, default=None)
@@ -58,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
                 "backtests": backtests,
                 "claim_audit": claim_audit,
                 "physical_ai_rebound": rebound_report,
+                "materials_and_fab_bom": evaluate_bom_echelon_bottlenecks(MaterialsSupplyGrid.from_path(Path(args.materials_grid))),
             },
             indent=indent_digits,
         )

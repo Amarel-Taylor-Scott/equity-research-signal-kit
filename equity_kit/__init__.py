@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 from equity_kit.rebound_engine import (
+    MaterialsSupplyGrid,
+    compute_herfindahl_index,
+    evaluate_bom_echelon_bottlenecks,
+    evaluate_substrate_materials,
     PhysicalAiReboundGrid,
     ReboundGridGovernanceError,
     evaluate_entity_bottleneck_exposure,
@@ -16,6 +20,10 @@ from equity_kit.signals import (
 )
 
 __all__ = [
+    "MaterialsSupplyGrid",
+    "compute_herfindahl_index",
+    "evaluate_bom_echelon_bottlenecks",
+    "evaluate_substrate_materials",
     "PhysicalAiReboundGrid",
     "ReboundGridGovernanceError",
     "clamp_unit",

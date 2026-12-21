@@ -60,3 +60,10 @@ When compute efficiency improves by `efficiency_gain_x` ($E \ge 1.0$) and demand
 ## License
 
 Released under the [MIT License](LICENSE).
+
+## Semiconductor Thermal Substrates & Multi-Echelon Fab BOM Simulator (v0.3.0)
+
+`equity_kit` v0.3.0 also ships `MaterialsSupplyGrid`, `evaluate_substrate_materials`, and `evaluate_bom_echelon_bottlenecks` (`config/materials_supply_grid.json`) to rank wide-bandgap and composite packaging substrates (`4H-SiC`, `AlSiC` 63% SiC metal-matrix composites, `AlN` ceramic carriers, and `OFHC Cu`) on thermal conductivity, die CTE compatibility, and specific stiffness alongside multi-echelon fab BOM utilization knees and Herfindahl-Hirschman (`HHI`) mineral concentration.
+
+- Interactive Browser Simulator: https://amarel-taylor-scott.github.io/playgrounds/physical-ai-supply-chain-and-materials-lab/
+- 202K-Row Open Materials & Engineering Parquet Corpus: https://github.com/Amarel-Taylor-Scott/teleion-open-engineering-and-safety-datasets

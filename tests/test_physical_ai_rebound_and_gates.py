@@ -275,3 +275,12 @@ class PhysicalAiReboundAndConformanceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_materials_substrate_fom_and_bom_hhi(self) -> None:
+        from equity_kit import MaterialsSupplyGrid, evaluate_bom_echelon_bottlenecks
+        mgrid = MaterialsSupplyGrid.from_path(REPO_ROOT / "config" / "materials_supply_grid.json")
+        rep = evaluate_bom_echelon_bottlenecks(mgrid)
+        self.assertEqual(len(rep["substrate_rankings"]), 4)
+        self.assertEqual(rep["substrate_rankings"][0]["material_id"], "sic_single_crystal_4h")
+        self.assertEqual(len(rep["bom_bottlenecks"]), 4)

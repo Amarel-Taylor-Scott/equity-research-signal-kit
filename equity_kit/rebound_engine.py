@@ -21,3 +21,17 @@ __all__ = [
     "evaluate_entity_bottleneck_exposure",
     "propagate_supply_chain_rebound",
 ]
+
+from physical_ai_rebound.materials_bom import (  # noqa: E402
+    MaterialsSupplyGrid,
+    compute_herfindahl_index,
+    evaluate_bom_echelon_bottlenecks,
+    evaluate_substrate_materials,
+)
+
+__all__ = list(__all__) + [
+    "MaterialsSupplyGrid",
+    "compute_herfindahl_index",
+    "evaluate_bom_echelon_bottlenecks",
+    "evaluate_substrate_materials",
+]
