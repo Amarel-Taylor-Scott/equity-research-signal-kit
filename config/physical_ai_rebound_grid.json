@@ -1,0 +1,305 @@
+{
+  "schema_id": "teleion.oss.physical_ai_supply_chain_rebound_grid.v1",
+  "grid_id": "physical_ai_rebound_bottleneck_node_grid_v1",
+  "version": "0.2.0",
+  "generation": 1,
+  "active_regime": "jevons_agentic_expansion",
+  "lifecycle_order": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "parameter_bounds": {
+    "efficiency_gain_x": {
+      "type": "float_range",
+      "low": 1.0,
+      "high": 64.0,
+      "auto_expand_multiplier": 2.0
+    },
+    "task_volume_elasticity": {
+      "type": "float_range",
+      "low": 0.1,
+      "high": 3.0,
+      "auto_expand_multiplier": 1.5
+    },
+    "tariff_shock_intensity": {
+      "type": "float_range",
+      "low": 0.0,
+      "high": 1.0,
+      "auto_expand_multiplier": 1.25
+    },
+    "usable_confidence_floor_pct": {
+      "type": "float_range",
+      "low": 50.0,
+      "high": 95.0,
+      "auto_expand_multiplier": 1.05
+    }
+  },
+  "constraints": [
+    {
+      "id": "positive_efficiency_gain",
+      "description": "Compute efficiency gain multiplier must be at least unity."
+    },
+    {
+      "id": "normalized_score_weights",
+      "description": "Sub-weights for heat, strategy, bottleneck_pressure, and confidence must sum to unity."
+    }
+  ],
+  "analog_scaling": {
+    "score_scale_max": 100.0,
+    "neutral_unit": 0.5,
+    "round_digits": 2,
+    "multiplier_round_digits": 4,
+    "hhi_max": 10000.0,
+    "reference_lead_time_months": 24.0,
+    "reference_qualification_months": 36.0,
+    "demand_torque_saturation": 4.0,
+    "utilization_critical_knee": 0.75,
+    "utilization_knee_span": 0.25,
+    "high_pressure_band_floor": 75.0,
+    "moderate_pressure_band_floor": 55.0
+  },
+  "score_weights": {
+    "bottleneck_pressure": {
+      "utilization_saturation": 0.32,
+      "lead_time_stretch": 0.26,
+      "concentration_hhi": 0.22,
+      "qualification_barrier": 0.20
+    },
+    "heat": {
+      "rebound_demand_torque": 0.42,
+      "bottleneck_pressure_link": 0.33,
+      "backlog_momentum": 0.25
+    },
+    "strategy": {
+      "qualification_moat": 0.30,
+      "physical_irreducibility": 0.25,
+      "domestic_reshoring_insulation": 0.25,
+      "primary_evidence_quality": 0.20
+    },
+    "confidence": {
+      "primary_filing_coverage": 0.40,
+      "backlog_disclosure_clarity": 0.35,
+      "capacity_telemetry_freshness": 0.25
+    }
+  },
+  "regimes": {
+    "jevons_agentic_expansion": {
+      "stage": "promoted",
+      "history": [
+        "represented",
+        "applicable",
+        "proposed",
+        "dispatched",
+        "evaluated",
+        "verified",
+        "promoted"
+      ],
+      "efficiency_gain_x": 4.0,
+      "task_volume_elasticity": 1.45,
+      "unit_token_compression_exponent": 1.0,
+      "tariff_shock_intensity": 0.35,
+      "usable_confidence_floor_pct": 70.0
+    },
+    "compression_digestion_stress": {
+      "stage": "promoted",
+      "history": [
+        "represented",
+        "applicable",
+        "proposed",
+        "dispatched",
+        "evaluated",
+        "verified",
+        "promoted"
+      ],
+      "efficiency_gain_x": 5.0,
+      "task_volume_elasticity": 0.78,
+      "unit_token_compression_exponent": 1.0,
+      "tariff_shock_intensity": 0.25,
+      "usable_confidence_floor_pct": 70.0
+    },
+    "reshoring_tariff_supercycle": {
+      "stage": "promoted",
+      "history": [
+        "represented",
+        "applicable",
+        "proposed",
+        "dispatched",
+        "evaluated",
+        "verified",
+        "promoted"
+      ],
+      "efficiency_gain_x": 3.5,
+      "task_volume_elasticity": 1.35,
+      "unit_token_compression_exponent": 1.0,
+      "tariff_shock_intensity": 0.75,
+      "usable_confidence_floor_pct": 70.0
+    }
+  },
+  "tiers": [
+    {
+      "tier_id": "grid_power_hvdc",
+      "tier_order": 1,
+      "display_name": "Grid Power, HVDC Transmission & Switchgear",
+      "rebound_coupling_beta": 0.92,
+      "physical_floor_share": 0.78,
+      "baseline_utilization": 0.91,
+      "lead_time_months": 22.0,
+      "supplier_hhi": 3400.0,
+      "qualification_months": 24.0,
+      "tariff_reshoring_sensitivity": 0.68,
+      "backlog_momentum": 0.88,
+      "primary_filing_coverage": 0.86,
+      "backlog_disclosure_clarity": 0.84,
+      "capacity_telemetry_freshness": 0.82
+    },
+    {
+      "tier_id": "thermal_composites_liquid_cooling",
+      "tier_order": 2,
+      "display_name": "Thermal Composites (AlSiC/Cu) & Direct Liquid Cooling",
+      "rebound_coupling_beta": 0.89,
+      "physical_floor_share": 0.74,
+      "baseline_utilization": 0.87,
+      "lead_time_months": 16.0,
+      "supplier_hhi": 3850.0,
+      "qualification_months": 22.0,
+      "tariff_reshoring_sensitivity": 0.76,
+      "backlog_momentum": 0.84,
+      "primary_filing_coverage": 0.82,
+      "backlog_disclosure_clarity": 0.80,
+      "capacity_telemetry_freshness": 0.79
+    },
+    {
+      "tier_id": "optical_photonics_interconnects",
+      "tier_order": 3,
+      "display_name": "Optical Photonics, InP Lasers & Co-Packaged Interconnects",
+      "rebound_coupling_beta": 0.95,
+      "physical_floor_share": 0.66,
+      "baseline_utilization": 0.89,
+      "lead_time_months": 15.0,
+      "supplier_hhi": 3600.0,
+      "qualification_months": 18.0,
+      "tariff_reshoring_sensitivity": 0.58,
+      "backlog_momentum": 0.89,
+      "primary_filing_coverage": 0.85,
+      "backlog_disclosure_clarity": 0.81,
+      "capacity_telemetry_freshness": 0.83
+    },
+    {
+      "tier_id": "lithography_photomasks",
+      "tier_order": 4,
+      "display_name": "EUV/DUV Lithography, Photomasks & Process Metrology",
+      "rebound_coupling_beta": 0.78,
+      "physical_floor_share": 0.72,
+      "baseline_utilization": 0.86,
+      "lead_time_months": 20.0,
+      "supplier_hhi": 5400.0,
+      "qualification_months": 30.0,
+      "tariff_reshoring_sensitivity": 0.64,
+      "backlog_momentum": 0.77,
+      "primary_filing_coverage": 0.90,
+      "backlog_disclosure_clarity": 0.87,
+      "capacity_telemetry_freshness": 0.84
+    },
+    {
+      "tier_id": "cowos_substrate_packaging",
+      "tier_order": 5,
+      "display_name": "Advanced CoWoS Packaging, Interposers & ABF Substrates",
+      "rebound_coupling_beta": 0.94,
+      "physical_floor_share": 0.70,
+      "baseline_utilization": 0.93,
+      "lead_time_months": 18.0,
+      "supplier_hhi": 4650.0,
+      "qualification_months": 24.0,
+      "tariff_reshoring_sensitivity": 0.71,
+      "backlog_momentum": 0.91,
+      "primary_filing_coverage": 0.87,
+      "backlog_disclosure_clarity": 0.83,
+      "capacity_telemetry_freshness": 0.85
+    },
+    {
+      "tier_id": "hbm_high_density_storage",
+      "tier_order": 6,
+      "display_name": "HBM Die Stacking & High-Density Enterprise Storage",
+      "rebound_coupling_beta": 0.91,
+      "physical_floor_share": 0.64,
+      "baseline_utilization": 0.90,
+      "lead_time_months": 14.0,
+      "supplier_hhi": 4200.0,
+      "qualification_months": 18.0,
+      "tariff_reshoring_sensitivity": 0.54,
+      "backlog_momentum": 0.86,
+      "primary_filing_coverage": 0.88,
+      "backlog_disclosure_clarity": 0.85,
+      "capacity_telemetry_freshness": 0.84
+    },
+    {
+      "tier_id": "critical_minerals_alloys",
+      "tier_order": 7,
+      "display_name": "Critical Minerals, SiC Feedstock & Specialty Alloys",
+      "rebound_coupling_beta": 0.74,
+      "physical_floor_share": 0.82,
+      "baseline_utilization": 0.83,
+      "lead_time_months": 24.0,
+      "supplier_hhi": 4400.0,
+      "qualification_months": 28.0,
+      "tariff_reshoring_sensitivity": 0.88,
+      "backlog_momentum": 0.73,
+      "primary_filing_coverage": 0.76,
+      "backlog_disclosure_clarity": 0.72,
+      "capacity_telemetry_freshness": 0.74
+    },
+    {
+      "tier_id": "nuclear_fuel_cycle",
+      "tier_order": 8,
+      "display_name": "Nuclear Baseload, Uranium Conversion & HALEU Fuel Cycle",
+      "rebound_coupling_beta": 0.81,
+      "physical_floor_share": 0.85,
+      "baseline_utilization": 0.88,
+      "lead_time_months": 24.0,
+      "supplier_hhi": 4900.0,
+      "qualification_months": 36.0,
+      "tariff_reshoring_sensitivity": 0.84,
+      "backlog_momentum": 0.82,
+      "primary_filing_coverage": 0.81,
+      "backlog_disclosure_clarity": 0.79,
+      "capacity_telemetry_freshness": 0.77
+    },
+    {
+      "tier_id": "autonomous_industrial_robotics_drones",
+      "tier_order": 9,
+      "display_name": "Autonomous Industrial Robotics, Actuators & Aerial Systems",
+      "rebound_coupling_beta": 0.86,
+      "physical_floor_share": 0.68,
+      "baseline_utilization": 0.79,
+      "lead_time_months": 13.0,
+      "supplier_hhi": 2950.0,
+      "qualification_months": 20.0,
+      "tariff_reshoring_sensitivity": 0.79,
+      "backlog_momentum": 0.80,
+      "primary_filing_coverage": 0.78,
+      "backlog_disclosure_clarity": 0.74,
+      "capacity_telemetry_freshness": 0.75
+    },
+    {
+      "tier_id": "domestic_fab_reshoring_tariff_elasticity",
+      "tier_order": 10,
+      "display_name": "Domestic Fab Reshoring, Cleanrooms & Tariff Pass-Through",
+      "rebound_coupling_beta": 0.79,
+      "physical_floor_share": 0.80,
+      "baseline_utilization": 0.85,
+      "lead_time_months": 21.0,
+      "supplier_hhi": 3550.0,
+      "qualification_months": 27.0,
+      "tariff_reshoring_sensitivity": 0.94,
+      "backlog_momentum": 0.83,
+      "primary_filing_coverage": 0.84,
+      "backlog_disclosure_clarity": 0.81,
+      "capacity_telemetry_freshness": 0.80
+    }
+  ]
+}

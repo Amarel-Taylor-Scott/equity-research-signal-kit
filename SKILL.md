@@ -1,50 +1,63 @@
 ---
 name: equity-research-signal-kit
-description: Pure-stdlib multi-factor equity research scorer (0-100 composite factor strength), slippage-adjusted walk-forward backtester, and fail-closed primary-filing citation verifier.
+description: Score 0-100 equity factors and 10-tier AI rebound bottlenecks.
+version: 0.2.0
+license: MIT
+metadata:
+  equity_grid: config/equity_grid.json
+  rebound_grid: config/physical_ai_rebound_grid.json
 ---
 
 # equity-research-signal-kit
 
-Use this skill to run deterministic, offline multi-factor watchlist scoring, slippage-adjusted walk-forward return/drawdown evaluation, and fail-closed primary-filing citation verification on structured JSON equity research inputs.
+Run deterministic, offline `0-100` multi-factor watchlist scoring, slippage-adjusted walk-forward backtests, fail-closed primary-filing citation checks, and 10-tier Physical-AI Jevons-rebound supply-chain bottleneck propagation using pure Python 3.10+ standard library modules.
 
-> Educational and analytical engineering toolkit only; not investment advice.
+> Research and analytical engineering toolkit only; not financial or investment advice.
 
-## Guarantees and Scope
+## Guarantees and Grid Governance
 
-- Pure Python 3.10+ standard library (`json`, `math`, `argparse`, `pathlib`): zero third-party dependencies, zero live market-data scraping, and zero network calls.
-- Grid-parameterized (`config/equity_grid.json`): 5-factor weights, slippage basis points, annual trading days, risk-free rate, and required citation fields/URL prefixes are resolved from declarative JSON configuration.
-- Dual analog + structural design: continuous `0-100` multi-factor signal scoring (`composite_score`) paired with a fail-closed primary-source provenance gate (`verify_research_claims()`).
+- Pure Python 3.10+ standard library (`argparse`, `copy`, `json`, `math`, `pathlib`): zero third-party runtime packages and zero network calls.
+- Zero hardcoded operational magic numbers in `src/` and `equity_kit/`: all weights, bounds, scaling constants, slippage basis points, and the `70.0%` default usable confidence floor resolve from `config/equity_grid.json` and `config/physical_ai_rebound_grid.json`.
+- Lifecycle-verified `NodeGrid` (`PhysicalAiReboundGrid`): enforces promoted cell lineage (`represented` -> `promoted`) and performs dynamic boundary auto-expansion when empirical overrides exceed initial parameter bounds.
 
 ## Deterministic CLI Workflow
 
 ```bash
-# 1. Score watchlist factors, evaluate walk-forward backtests, and audit filing claims on sample data
-python3 -m equity_kit.cli --input examples/sample_watchlist.json --grid config/equity_grid.json
+# 1. Unified watchlist scoring, backtesting, claim audit, and 10-tier Physical-AI rebound report
+PYTHONPATH=.:src python3 -m equity_kit.cli \
+  --input examples/sample_watchlist.json \
+  --grid config/equity_grid.json \
+  --rebound-grid config/physical_ai_rebound_grid.json
 
-# 2. Evaluate a custom research watchlist and catalyst-claim JSON payload
-python3 -m equity_kit.cli --input /path/to/watchlist.json --grid config/equity_grid.json
+# 2. Standalone 10-tier Jevons rebound and manufacturing bottleneck simulation
+PYTHONPATH=src python3 -m physical_ai_rebound.engine \
+  --grid config/physical_ai_rebound_grid.json \
+  --regime jevons_agentic_expansion \
+  --efficiency-gain-x 4.0 \
+  --task-volume-elasticity 1.45 \
+  --entities examples/sample_watchlist.json
 
-# 3. Run the offline unit test suite
-python3 -m unittest discover -s tests -v
+# 3. Verify pytest and unittest conformance gates
+PYTHONPATH=.:src python3 -m pytest -v
 ```
 
-## Continuous `0-100` Analog Signal Interpretation
+## Continuous `0-100` Analog Scores and Confidence Floor
 
-`score_security()` maps five orthogonal inputs into `[0.0, 1.0]` (`momentum`, `insider_imbalance`, `bottleneck_moat`, `valuation_discipline`, `risk_stability`) and combines them into `composite_score` (`0.00 - 100.00`):
+`propagate_supply_chain_rebound()` and `evaluate_entity_bottleneck_exposure()` emit three continuous `0.00 - 100.00` analog signals across all 10 physical tiers (`grid_power_hvdc`, `thermal_composites_liquid_cooling`, `optical_photonics_interconnects`, `lithography_photomasks`, `cowos_substrate_packaging`, `hbm_high_density_storage`, `critical_minerals_alloys`, `nuclear_fuel_cycle`, `autonomous_industrial_robotics_drones`, `domestic_fab_reshoring_tariff_elasticity`):
 
-| `0-100` `composite_score` Band | Cohort Label | Epistemic & Analytical Signal Reading |
+| Analog Signal | Range | Physical & Analytical Interpretation |
 | --- | --- | --- |
-| `70.0 - 100.0` | `HIGH_CONVICTION` | High multi-factor alignment across risk-adjusted momentum, insider buying, moat, valuation, and stability |
-| `50.0 - 69.99` | `WATCHLIST` | Mixed factor contention (e.g., strong moat/momentum tempered by elevated multiple or volatility) |
-| `0.0 - 49.99` | `AVOID_OR_WAIT` | Weak composite signal strength or adverse insider/valuation divergence |
-
-Always pair `composite_score` with `claim_audit`: any catalyst claim missing `ticker`, `claim`, `filing_date`, or an allowed primary `source_url` is quarantined in `claim_audit.rejected` regardless of factor score.
+| `HEAT` | `0.0 - 100.0` | Near-term Jevons rebound demand torque, bottleneck coupling, and backlog momentum |
+| `STRATEGY` | `0.0 - 100.0` | Structural durability from qualification lag moats, irreducible physical floor, reshoring insulation, and primary evidence |
+| `BOTTLENECK_PRESSURE` | `0.0 - 100.0` | Capacity utilization knee saturation, lead-time stretch, supplier HHI concentration, and qualification barriers |
+| `usable_confidence_pct` | `0.0 - 100.0` | Primary-filing coverage, backlog clarity, and telemetry freshness (`>= 70.0%` default usable confidence floor) |
 
 ## Reference Files
 
 - Overview and disclaimer: [README.md](README.md)
-- Default factor/backtest/verification grid: [config/equity_grid.json](config/equity_grid.json)
-- Synthetic watchlist fixture: [examples/sample_watchlist.json](examples/sample_watchlist.json)
-- LLM discovery manifest: [llms.txt](llms.txt)
-- Prior art and originality notice: [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md)
-- License terms: [LICENSE](LICENSE)
+- Multi-factor and backtest grid: [config/equity_grid.json](config/equity_grid.json)
+- 10-tier Physical-AI rebound grid: [config/physical_ai_rebound_grid.json](config/physical_ai_rebound_grid.json)
+- Synthetic fixture: [examples/sample_watchlist.json](examples/sample_watchlist.json)
+- LLM context index: [llms.txt](llms.txt)
+- Clean-room attribution: [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md)
+- License: [LICENSE](LICENSE)

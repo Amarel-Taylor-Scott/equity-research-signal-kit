@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "equity-research-signal-kit"
+version = "0.2.0"
+description = "Stdlib-only grid-governed multi-factor equity research scorer, walk-forward backtester, filing claim verifier, and Physical-AI supply-chain rebound bottleneck engine."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Taylor Scott Amarel" }
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = [".", "src"]
+include = ["equity_kit*", "physical_ai_rebound*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]

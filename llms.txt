@@ -1,22 +1,21 @@
-# equity-research-signal-kit (MIT Pure-Stdlib Multi-Factor Research & Filing Verifier)
+# equity-research-signal-kit (MIT Pure-Stdlib Multi-Factor Research & Physical-AI Bottleneck Engine)
 
-> Deterministic, zero-dependency Python toolkit for `0-100` 5-factor equity watchlist scoring (`momentum`, `insider_imbalance`, `bottleneck_moat`, `valuation_discipline`, `risk_stability`), slippage-adjusted walk-forward backtesting, and fail-closed primary-filing citation verification. Educational and analytical tooling only; not financial advice.
+> Deterministic, zero-dependency Python toolkit for `0-100` 5-factor equity watchlist scoring, slippage-adjusted walk-forward backtesting, fail-closed primary-filing citation verification, and 10-tier Jevons-paradox Physical-AI supply-chain rebound propagation (`HEAT`, `STRATEGY`, `BOTTLENECK_PRESSURE` with a `70%` default usable confidence floor). Educational and analytical research tooling only; not financial or investment advice.
 
 ## Key Artifacts
-- [README.md](README.md): Features, disclaimer, quickstart commands, and `0-100` analog signal overview.
-- [SKILL.md](SKILL.md): Agent skill workflow, CLI usage, and `0-100` `composite_score` + citation-gate interpretation.
-- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Quantitative finance, walk-forward backtesting, and SEC EDGAR provenance citations plus clean-room MIT notice.
+- [README.md](README.md): Architecture, non-advisory disclaimer, quickstart commands, and 10-tier Physical-AI supply-chain overview.
+- [SKILL.md](SKILL.md): Agent skill specification, CLI workflow, and `0-100` analog score + confidence-floor tables.
+- [config/physical_ai_rebound_grid.json](config/physical_ai_rebound_grid.json): Declarative NodeGrid governing Jevons rebound regimes and 10 physical manufacturing tiers.
+- [config/equity_grid.json](config/equity_grid.json): Declarative factor weights, scoring parameters, walk-forward slippage settings, and filing citation prefixes.
+- [src/physical_ai_rebound/engine.py](src/physical_ai_rebound/engine.py): Rule-governed Jevons rebound and multi-tier bottleneck propagation engine.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Foundational economic, quantitative, and SEC filing provenance references plus clean-room MIT notice.
 - [LICENSE](LICENSE): MIT License.
 
 ## Quickstart
-- Run watchlist scorer, walk-forward backtester, and claim audit: `python3 -m equity_kit.cli --input examples/sample_watchlist.json --grid config/equity_grid.json`
-- Run offline unit tests: `python3 -m unittest discover -s tests -v`
+- Unified CLI run: `PYTHONPATH=.:src python3 -m equity_kit.cli --input examples/sample_watchlist.json --grid config/equity_grid.json --rebound-grid config/physical_ai_rebound_grid.json`
+- Standalone 10-tier Physical-AI rebound CLI: `PYTHONPATH=src python3 -m physical_ai_rebound.engine --grid config/physical_ai_rebound_grid.json --entities examples/sample_watchlist.json`
+- Offline test suite: `PYTHONPATH=.:src python3 -m pytest -v`
 
-## Continuous 0-100 Analog Signal Model
-- Emits a continuous `0.00 - 100.00` `composite_score` plus all five `[0.0, 1.0]` normalized factor components to surface cross-factor contention transparently, paired with fail-closed primary-filing citation checks (`verify_research_claims`).
-
-## Ecosystem & Hosted Org Brain
-- [Open-Core Analog Org Brain Generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Self-hosted `0-100` analog epistemic memory engine and MCP server.
-- [Live Browser Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Interactive zero-upload browser tools and calibration labs.
-- [Policy Contradiction Shield](https://teleionlabs.com/grader): Free zero-login contradiction and epistemic contention grader.
-- [Managed Multi-Workspace Analog 0-100 Org Brain](https://teleionlabs.com/pricing): Hosted multi-agent memory vaults and team plans.
+## Multi-Silo Research Org Brain
+- [GitHub & Multi-Silo Org Brain Example](https://teleionlabs.com/examples/github-org-brain): Reference architecture for connecting code, filings, and physical supply-chain research silos.
+- [Free Multi-Silo Org Brain Workspace](https://start.teleionlabs.com/?utm_source=social&utm_campaign=org_brain): Zero-setup workspace for continuous `0-100` analog epistemic indexing.

@@ -1,14 +1,20 @@
+from __future__ import annotations
+
 import json
-import unittest
 from pathlib import Path
+import unittest
 
 from equity_kit.signals import rank_watchlist, run_walkforward_backtest, verify_research_claims
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class EquityKitTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.grid = json.loads(Path("config/equity_grid.json").read_text(encoding="utf-8"))
-        self.sample = json.loads(Path("examples/sample_watchlist.json").read_text(encoding="utf-8"))
+        self.grid = json.loads((REPO_ROOT / "config" / "equity_grid.json").read_text(encoding="utf-8"))
+        self.sample = json.loads(
+            (REPO_ROOT / "examples" / "sample_watchlist.json").read_text(encoding="utf-8")
+        )
 
     def test_ranking_separates_high_conviction_from_hype(self) -> None:
         ranked = rank_watchlist(self.sample["watchlist"], self.grid)

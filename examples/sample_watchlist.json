@@ -83,5 +83,36 @@
       "source_url": "",
       "filing_date": ""
     }
+  ],
+  "supply_chain_profiles": [
+    {
+      "entity_id": "ACME",
+      "tier_exposures": {
+        "grid_power_hvdc": 0.7,
+        "thermal_composites_liquid_cooling": 0.3
+      },
+      "evidence_completeness": 0.88,
+      "qualification_moat": 0.84,
+      "balance_sheet_resilience": 0.82
+    },
+    {
+      "entity_id": "VRTX_DEMO",
+      "tier_exposures": {
+        "optical_photonics_interconnects": 0.65,
+        "cowos_substrate_packaging": 0.35
+      },
+      "evidence_completeness": 0.81,
+      "qualification_moat": 0.78,
+      "balance_sheet_resilience": 0.76
+    },
+    {
+      "entity_id": "HYPE_DEMO",
+      "tier_exposures": {
+        "autonomous_industrial_robotics_drones": 1.0
+      },
+      "evidence_completeness": 0.32,
+      "qualification_moat": 0.25,
+      "balance_sheet_resilience": 0.30
+    }
   ]
 }

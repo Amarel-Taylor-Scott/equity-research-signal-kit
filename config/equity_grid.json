@@ -1,5 +1,7 @@
 {
-  "schema_id": "teleion.oss.equity_research_grid.v1",
+  "schema_id": "teleion.oss.equity_research_grid.v2",
+  "grid_id": "equity_research_factor_and_verification_grid_v2",
+  "version": "0.2.0",
   "weights": {
     "momentum": 0.25,
     "insider_imbalance": 0.2,
@@ -7,11 +9,29 @@
     "valuation_discipline": 0.2,
     "risk_stability": 0.15
   },
+  "scoring": {
+    "scale_max": 100.0,
+    "neutral_midpoint": 0.5,
+    "volatility_floor": 0.05,
+    "default_volatility_ann": 0.35,
+    "default_bottleneck_score": 0.5,
+    "ev_ebitda_floor": 1.0,
+    "default_ev_ebitda": 15.0,
+    "sharpe_scale_divisor": 3.0,
+    "valuation_ratio_divisor": 1.5,
+    "high_conviction_floor": 70.0,
+    "watchlist_floor": 50.0,
+    "round_digits_score": 2,
+    "round_digits_factor": 3
+  },
   "backtest": {
     "slippage_bps": 12,
+    "bps_divisor": 10000.0,
+    "percent_scale": 100.0,
     "annual_trading_days": 252,
     "risk_free_annual": 0.04,
-    "max_position_weight": 0.25
+    "max_position_weight": 0.25,
+    "round_digits_pct": 2
   },
   "verification": {
     "required_fields": [
