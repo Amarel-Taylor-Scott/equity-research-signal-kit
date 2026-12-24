@@ -18,4 +18,4 @@
 
 ## Multi-Silo Research Org Brain
 - [GitHub & Multi-Silo Org Brain Example](https://teleionlabs.com/examples/github-org-brain): Reference architecture for connecting code, filings, and physical supply-chain research silos.
-- [Free Multi-Silo Org Brain Workspace](https://start.teleionlabs.com/?utm_source=social&utm_campaign=org_brain): Zero-setup workspace for continuous `0-100` analog epistemic indexing.
+- [Teleion Labs](https://teleionlabs.com/): Your Org Brain is a combined graph and vector database that supercharges your bots and agents.

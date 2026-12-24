@@ -54,7 +54,7 @@ When compute efficiency improves by `efficiency_gain_x` ($E \ge 1.0$) and demand
 ## Related Research Tooling and Multi-Silo Org Brain
 
 - Multi-Silo GitHub & Research Org Brain example: [teleionlabs.com/examples/github-org-brain](https://teleionlabs.com/examples/github-org-brain)
-- Free Multi-Silo Org Brain workspace: [start.teleionlabs.com](https://start.teleionlabs.com/?utm_source=social&utm_campaign=org_brain)
+- [Teleion Labs](https://teleionlabs.com/): Your Org Brain is a combined graph and vector database that supercharges your bots and agents.
 - Open-Core Analog Org Brain Generator: [Amarel-Taylor-Scott/org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator)
 
 ## License
